@@ -13,3 +13,4 @@ browser fixtures or runtime tools that are outside this snapshot.
 - `voice-bloom/src/` contains the browser audio engine and accompaniment source.
 - [Audio sources and credits](AUDIO-NOTICE.md)
 - [Conversation archive status](conversations/README.md)
+- [Local library comparison workflow](docs/LIBRARY_COMPARISON.md)
