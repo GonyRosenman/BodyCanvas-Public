@@ -1,6 +1,10 @@
-# BodyCanvas conversations
+# BodyCanvas conversation excerpts
 
-This release begins with a source snapshot. Telegram messages and the associated
-Claude, Gemini and Codex records are being reviewed for a text-only export.
-Raw provider transcripts, message metadata, attachments and tool outputs are
-excluded from this public snapshot.
+- [Telegram owner messages](telegram.md)
+- [Codex replies](codex.md)
+- [Gemini native replies](gemini.md)
+- [Claude session excerpts](claude.md)
+
+This partial archive covers project direction, harmony, vocal effects and the
+agents' technical work. Voice notes, media, attachments, tool traces, raw
+session metadata and unreviewed text are outside this export.
