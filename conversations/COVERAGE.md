@@ -7,7 +7,7 @@ The local records are not a complete Telegram or provider account export.
 | Source | Retained evidence | Published here |
 | --- | --- | --- |
 | Telegram text | 109 incoming text records | 15 reviewed messages |
-| Telegram voice | 121 incoming audio records and 121 transcript records | 3 reviewed automatic transcript excerpts |
+| Telegram voice | 121 incoming audio records and 121 transcript records | 11 reviewed automatic transcript excerpts |
 | Codex | 270 Telegram sender records attributed to Codex | 7 reply openings |
 | Gemini | 9 Telegram sender records attributed to Gemini and 3 native reply files located by this review | Selected text from 3 native reply files |
 | Claude | Project-scoped session files. No Telegram sender record with an explicit Claude label was found in this sender log | 3 assistant text excerpts from project sessions. Telegram delivery is unverified |
@@ -18,4 +18,4 @@ provider attribution are excluded from the provider counts above. Raw logs,
 media, internal traces and unreviewed text are outside the public archive.
 
 The [local library comparison](library-comparison.md) adds a thematic summary
-and an additional quote. It is separate from the 31 entries counted above.
+and an additional quote. It is separate from the 39 entries counted above.
