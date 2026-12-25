@@ -1,0 +1,4790 @@
+{
+  "format": "bodycanvas.browser-contract/1",
+  "sourceSha256": {
+    "bodycanvas/livecoding/contract.py": "d26aaa806c91668be700253f8be7468a3519536f4e4e640041c605944a7aaff8",
+    "bodycanvas/soundscape/delta.py": "bc11b908f228a787b743454d3fe9b96a87ba5aac7e03b86283aff2e7118ef4f9",
+    "bodycanvas/instrument190/patch.py": "310c796309f2439413aff42717bab46d4a23723eabcc76a993a241163c6bd2f9",
+    "bodycanvas/instrument190/features.py": "e08a3fb5b0274a492550a55b61c67ba8b694149d5e5af97b2f8f1cd40e88fd55",
+    "bodycanvas/instrument190/motion.py": "addd81b154db0eaae78cfde867f680b100f8eef3c3b8be28198c14191f6dba56"
+  },
+  "decisionSchema": {
+    "type": "object",
+    "properties": {
+      "schema": {
+        "type": "string",
+        "enum": [
+          "bodycanvas.livecoding-decision/1"
+        ]
+      },
+      "sessionId": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "requestId": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "cutoffSample": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "sceneRevision": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "edits": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "score"
+                  ]
+                },
+                "score": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tempo": {
+                          "type": "number",
+                          "minimum": 64,
+                          "maximum": 104
+                        },
+                        "chords": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Dm9",
+                              "Bb^7",
+                              "F^7",
+                              "Cadd9",
+                              "Gm9",
+                              "Am7",
+                              "Dsus2"
+                            ]
+                          },
+                          "minItems": 4,
+                          "maxItems": 8
+                        },
+                        "chordCycles": {
+                          "type": "integer",
+                          "enum": [
+                            1,
+                            2,
+                            4
+                          ]
+                        },
+                        "motif": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "arp": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "bass": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "variation": {
+                          "type": "string",
+                          "enum": [
+                            "reverse",
+                            "rotate",
+                            "answer"
+                          ]
+                        },
+                        "padLevel": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 0.08
+                        },
+                        "keysLevel": {
+                          "type": "number",
+                          "minimum": 0.015,
+                          "maximum": 0.16
+                        },
+                        "bassLevel": {
+                          "type": "number",
+                          "minimum": 0.025,
+                          "maximum": 0.18
+                        },
+                        "arpLevel": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        }
+                      },
+                      "required": [
+                        "tempo",
+                        "chords",
+                        "chordCycles",
+                        "motif",
+                        "arp",
+                        "bass",
+                        "variation",
+                        "padLevel",
+                        "keysLevel",
+                        "bassLevel",
+                        "arpLevel"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tempo": {
+                          "type": "number",
+                          "minimum": 64,
+                          "maximum": 104
+                        },
+                        "chords": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Dm9",
+                              "Bb^7",
+                              "F^7",
+                              "Cadd9",
+                              "Gm9",
+                              "Am7",
+                              "Dsus2"
+                            ]
+                          },
+                          "minItems": 4,
+                          "maxItems": 8
+                        },
+                        "chordCycles": {
+                          "type": "integer",
+                          "enum": [
+                            1,
+                            2,
+                            4
+                          ]
+                        },
+                        "motif": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "arp": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "bass": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "variation": {
+                          "type": "string",
+                          "enum": [
+                            "reverse",
+                            "rotate",
+                            "answer"
+                          ]
+                        },
+                        "padLevel": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 0.08
+                        },
+                        "keysLevel": {
+                          "type": "number",
+                          "minimum": 0.015,
+                          "maximum": 0.16
+                        },
+                        "bassLevel": {
+                          "type": "number",
+                          "minimum": 0.025,
+                          "maximum": 0.18
+                        },
+                        "arpLevel": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        },
+                        "keysRate": {
+                          "type": "number",
+                          "enum": [
+                            0.5,
+                            1,
+                            2,
+                            4
+                          ]
+                        }
+                      },
+                      "required": [
+                        "tempo",
+                        "chords",
+                        "chordCycles",
+                        "motif",
+                        "arp",
+                        "bass",
+                        "variation",
+                        "padLevel",
+                        "keysLevel",
+                        "bassLevel",
+                        "arpLevel",
+                        "keysRate"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tempo": {
+                          "type": "number",
+                          "minimum": 64,
+                          "maximum": 104
+                        },
+                        "chords": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Dm9",
+                              "Bb^7",
+                              "F^7",
+                              "Cadd9",
+                              "Gm9",
+                              "Am7",
+                              "Dsus2"
+                            ]
+                          },
+                          "minItems": 4,
+                          "maxItems": 8
+                        },
+                        "chordCycles": {
+                          "type": "integer",
+                          "enum": [
+                            1,
+                            2,
+                            4
+                          ]
+                        },
+                        "motif": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "arp": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "bass": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "variation": {
+                          "type": "string",
+                          "enum": [
+                            "reverse",
+                            "rotate",
+                            "answer"
+                          ]
+                        },
+                        "padLevel": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 0.08
+                        },
+                        "keysLevel": {
+                          "type": "number",
+                          "minimum": 0.015,
+                          "maximum": 0.16
+                        },
+                        "bassLevel": {
+                          "type": "number",
+                          "minimum": 0.025,
+                          "maximum": 0.18
+                        },
+                        "arpLevel": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        },
+                        "keysCenter": {
+                          "type": "number",
+                          "minimum": 60,
+                          "maximum": 78
+                        }
+                      },
+                      "required": [
+                        "tempo",
+                        "chords",
+                        "chordCycles",
+                        "motif",
+                        "arp",
+                        "bass",
+                        "variation",
+                        "padLevel",
+                        "keysLevel",
+                        "bassLevel",
+                        "arpLevel",
+                        "keysCenter"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tempo": {
+                          "type": "number",
+                          "minimum": 64,
+                          "maximum": 104
+                        },
+                        "chords": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Dm9",
+                              "Bb^7",
+                              "F^7",
+                              "Cadd9",
+                              "Gm9",
+                              "Am7",
+                              "Dsus2"
+                            ]
+                          },
+                          "minItems": 4,
+                          "maxItems": 8
+                        },
+                        "chordCycles": {
+                          "type": "integer",
+                          "enum": [
+                            1,
+                            2,
+                            4
+                          ]
+                        },
+                        "motif": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "arp": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "bass": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "variation": {
+                          "type": "string",
+                          "enum": [
+                            "reverse",
+                            "rotate",
+                            "answer"
+                          ]
+                        },
+                        "padLevel": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 0.08
+                        },
+                        "keysLevel": {
+                          "type": "number",
+                          "minimum": 0.015,
+                          "maximum": 0.16
+                        },
+                        "bassLevel": {
+                          "type": "number",
+                          "minimum": 0.025,
+                          "maximum": 0.18
+                        },
+                        "arpLevel": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        },
+                        "keysRate": {
+                          "type": "number",
+                          "enum": [
+                            0.5,
+                            1,
+                            2,
+                            4
+                          ]
+                        },
+                        "keysCenter": {
+                          "type": "number",
+                          "minimum": 60,
+                          "maximum": 78
+                        }
+                      },
+                      "required": [
+                        "tempo",
+                        "chords",
+                        "chordCycles",
+                        "motif",
+                        "arp",
+                        "bass",
+                        "variation",
+                        "padLevel",
+                        "keysLevel",
+                        "bassLevel",
+                        "arpLevel",
+                        "keysRate",
+                        "keysCenter"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "score"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "bind"
+                  ]
+                },
+                "binding": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "left_height",
+                        "right_height",
+                        "hand_gap",
+                        "hand_nearness",
+                        "hand_speed",
+                        "left_speed",
+                        "right_speed",
+                        "head_motion",
+                        "head_speed",
+                        "stillness",
+                        "left_x",
+                        "right_x",
+                        "head_roll",
+                        "head_vx",
+                        "head_vy",
+                        "hand_balance",
+                        "finger_spread",
+                        "finger_pinch",
+                        "finger_flicker",
+                        "torso_speed",
+                        "posture_novelty",
+                        "mouth_open",
+                        "left_eye_open",
+                        "right_eye_open",
+                        "brow_height",
+                        "torso_lean",
+                        "torso_pitch",
+                        "torso_twist",
+                        "shoulder_lift",
+                        "shoulder_speed",
+                        "shoulder_tilt"
+                      ]
+                    },
+                    "target": {
+                      "type": "string",
+                      "enum": [
+                        "pad.cutoff",
+                        "pad.pan",
+                        "pad.resonance",
+                        "pad.ripple_rate",
+                        "pad.ripple_depth",
+                        "pad.gain",
+                        "keys.cutoff",
+                        "keys.pan",
+                        "keys.resonance",
+                        "keys.ripple_rate",
+                        "keys.ripple_depth",
+                        "keys.gain",
+                        "bass.cutoff",
+                        "bass.pan",
+                        "bass.resonance",
+                        "bass.ripple_rate",
+                        "bass.ripple_depth",
+                        "bass.gain",
+                        "arp.cutoff",
+                        "arp.pan",
+                        "arp.resonance",
+                        "arp.ripple_rate",
+                        "arp.ripple_depth",
+                        "arp.gain",
+                        "pad.echo_send",
+                        "keys.echo_send",
+                        "bass.echo_send",
+                        "arp.echo_send",
+                        "fx.echo_feedback",
+                        "fx.echo_tone",
+                        "arp.speed",
+                        "keys.degree",
+                        "pad.glide",
+                        "pad.detune",
+                        "pad.center",
+                        "pad.spread",
+                        "coupling.depth",
+                        "keys.index",
+                        "keys.bend",
+                        "keys.drive",
+                        "arp.index",
+                        "arp.bend",
+                        "arp.drive"
+                      ]
+                    },
+                    "low": {
+                      "type": "number",
+                      "minimum": -2.0,
+                      "maximum": 7000.0
+                    },
+                    "high": {
+                      "type": "number",
+                      "minimum": -2.0,
+                      "maximum": 7000.0
+                    },
+                    "curve": {
+                      "type": "string",
+                      "enum": [
+                        "linear",
+                        "square",
+                        "sqrt"
+                      ]
+                    },
+                    "slew": {
+                      "type": "number",
+                      "minimum": 0.008,
+                      "maximum": 0.25
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "source",
+                    "target",
+                    "low",
+                    "high",
+                    "curve",
+                    "slew"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "binding"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "unbind"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "op",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "event"
+                  ]
+                },
+                "binding": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "condition": {
+                          "type": "string",
+                          "enum": [
+                            "hands_together",
+                            "head_motion",
+                            "hand_motion",
+                            "head_turn",
+                            "finger_motion"
+                          ]
+                        },
+                        "phase": {
+                          "type": "string",
+                          "enum": [
+                            "onset",
+                            "release"
+                          ]
+                        },
+                        "lane": {
+                          "type": "string",
+                          "enum": [
+                            "pad",
+                            "keys",
+                            "bass",
+                            "arp"
+                          ]
+                        },
+                        "pattern": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "duration": {
+                          "type": "number",
+                          "minimum": 0.12,
+                          "maximum": 1.2
+                        },
+                        "strength": {
+                          "type": "number",
+                          "minimum": 0.1,
+                          "maximum": 1.0
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "condition",
+                        "phase",
+                        "lane",
+                        "pattern",
+                        "duration",
+                        "strength"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "condition": {
+                          "type": "string",
+                          "enum": [
+                            "hands_together",
+                            "head_motion",
+                            "hand_motion",
+                            "head_turn",
+                            "finger_motion"
+                          ]
+                        },
+                        "phase": {
+                          "type": "string",
+                          "enum": [
+                            "onset",
+                            "release"
+                          ]
+                        },
+                        "lane": {
+                          "type": "string",
+                          "enum": [
+                            "keys",
+                            "arp"
+                          ]
+                        },
+                        "pattern": {
+                          "type": "string",
+                          "maxLength": 80
+                        },
+                        "duration": {
+                          "type": "number",
+                          "minimum": 0.12,
+                          "maximum": 1.2
+                        },
+                        "strength": {
+                          "type": "number",
+                          "minimum": 0.1,
+                          "maximum": 1.0
+                        },
+                        "placement": {
+                          "type": "object",
+                          "properties": {
+                            "center": {
+                              "type": "number",
+                              "minimum": 48,
+                              "maximum": 84
+                            },
+                            "low": {
+                              "type": "number",
+                              "minimum": 48,
+                              "maximum": 84
+                            },
+                            "high": {
+                              "type": "number",
+                              "minimum": 60,
+                              "maximum": 89
+                            },
+                            "stream": {
+                              "type": "string",
+                              "maxLength": 48
+                            }
+                          },
+                          "required": [
+                            "center",
+                            "low",
+                            "high",
+                            "stream"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "condition",
+                        "phase",
+                        "lane",
+                        "pattern",
+                        "duration",
+                        "strength",
+                        "placement"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "binding"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "remove_event"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "op",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "pad"
+                  ]
+                },
+                "settings": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "block",
+                            "ensemble",
+                            "silent"
+                          ]
+                        },
+                        "glide": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1.2
+                        },
+                        "detune": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "glide",
+                        "detune"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "block",
+                            "ensemble",
+                            "silent"
+                          ]
+                        },
+                        "glide": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1.2
+                        },
+                        "detune": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 8
+                        },
+                        "voicing": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "adaptive"
+                              ]
+                            },
+                            "center": {
+                              "type": "number",
+                              "minimum": 48,
+                              "maximum": 72
+                            },
+                            "spread": {
+                              "type": "number",
+                              "minimum": 12,
+                              "maximum": 30
+                            },
+                            "register": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "middle",
+                                "high"
+                              ]
+                            },
+                            "continuity": {
+                              "type": "string",
+                              "enum": [
+                                "retain",
+                                "reshape"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "center",
+                            "spread",
+                            "register",
+                            "continuity"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "mode",
+                        "glide",
+                        "detune",
+                        "voicing"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "settings"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "couple"
+                  ]
+                },
+                "settings": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean"
+                    },
+                    "lane": {
+                      "type": "string",
+                      "enum": [
+                        "keys",
+                        "arp"
+                      ]
+                    },
+                    "degrees": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1,
+                          2,
+                          3
+                        ]
+                      },
+                      "minItems": 2,
+                      "maxItems": 7
+                    },
+                    "stepCycles": {
+                      "type": "number",
+                      "enum": [
+                        0.25,
+                        0.5,
+                        1,
+                        2
+                      ]
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "lane",
+                    "degrees",
+                    "stepCycles",
+                    "depth"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "settings"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "instrument"
+                  ]
+                },
+                "lane": {
+                  "type": "string",
+                  "enum": [
+                    "keys",
+                    "arp"
+                  ]
+                },
+                "settings": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "voice": {
+                          "type": "string",
+                          "enum": [
+                            "legacy",
+                            "reed"
+                          ]
+                        },
+                        "articulation": {
+                          "type": "string",
+                          "enum": [
+                            "sustain",
+                            "pluck"
+                          ]
+                        },
+                        "color": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "index": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2
+                        },
+                        "drive": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "glide": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.3
+                        },
+                        "release": {
+                          "type": "number",
+                          "minimum": 0.08,
+                          "maximum": 1.2
+                        }
+                      },
+                      "required": [
+                        "voice",
+                        "articulation",
+                        "color",
+                        "index",
+                        "drive",
+                        "glide",
+                        "release"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "voice": {
+                          "type": "string",
+                          "enum": [
+                            "legacy",
+                            "reed"
+                          ]
+                        },
+                        "articulation": {
+                          "type": "string",
+                          "enum": [
+                            "sustain",
+                            "pluck"
+                          ]
+                        },
+                        "color": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "index": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2
+                        },
+                        "drive": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "glide": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.3
+                        },
+                        "release": {
+                          "type": "number",
+                          "minimum": 0.08,
+                          "maximum": 1.2
+                        },
+                        "spectrum": {
+                          "type": "object",
+                          "properties": {
+                            "carrier": {
+                              "type": "string",
+                              "enum": [
+                                "sine",
+                                "triangle",
+                                "sawtooth"
+                              ]
+                            },
+                            "ratio": {
+                              "type": "number",
+                              "enum": [
+                                0.5,
+                                1,
+                                2,
+                                3,
+                                4
+                              ]
+                            }
+                          },
+                          "required": [
+                            "carrier",
+                            "ratio"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "voice",
+                        "articulation",
+                        "color",
+                        "index",
+                        "drive",
+                        "glide",
+                        "release",
+                        "spectrum"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "lane",
+                "settings"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "trajectory"
+                  ]
+                },
+                "settings": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "durationSeconds": {
+                      "type": "number",
+                      "minimum": 2,
+                      "maximum": 20
+                    },
+                    "tracks": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "target": {
+                            "type": "string",
+                            "enum": [
+                              "pad.cutoff",
+                              "pad.pan",
+                              "pad.resonance",
+                              "pad.echo_send",
+                              "pad.ripple_rate",
+                              "pad.ripple_depth",
+                              "pad.gain",
+                              "keys.cutoff",
+                              "keys.pan",
+                              "keys.resonance",
+                              "keys.echo_send",
+                              "keys.ripple_rate",
+                              "keys.ripple_depth",
+                              "keys.gain",
+                              "bass.cutoff",
+                              "bass.pan",
+                              "bass.resonance",
+                              "bass.echo_send",
+                              "bass.ripple_rate",
+                              "bass.ripple_depth",
+                              "bass.gain",
+                              "arp.cutoff",
+                              "arp.pan",
+                              "arp.resonance",
+                              "arp.echo_send",
+                              "arp.ripple_rate",
+                              "arp.ripple_depth",
+                              "arp.gain",
+                              "fx.echo_feedback",
+                              "fx.echo_tone",
+                              "pad.detune",
+                              "keys.index",
+                              "keys.bend",
+                              "keys.drive",
+                              "arp.index",
+                              "arp.bend",
+                              "arp.drive"
+                            ]
+                          },
+                          "knots": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 5,
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "atFraction": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "low": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "high": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "atFraction",
+                                "low",
+                                "high"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "target",
+                          "knots"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "durationSeconds",
+                    "tracks"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "settings"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "cancel_trajectory"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "op",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "arm_trajectory"
+                  ]
+                },
+                "binding": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "condition": {
+                      "type": "string",
+                      "enum": [
+                        "hands_together",
+                        "head_motion",
+                        "hand_motion",
+                        "head_turn",
+                        "finger_motion"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "onset",
+                        "release"
+                      ]
+                    },
+                    "expiresAfterSeconds": {
+                      "type": "number",
+                      "minimum": 2,
+                      "maximum": 20
+                    },
+                    "trajectory": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 48
+                        },
+                        "durationSeconds": {
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 20
+                        },
+                        "tracks": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "target": {
+                                "type": "string",
+                                "enum": [
+                                  "pad.cutoff",
+                                  "pad.pan",
+                                  "pad.resonance",
+                                  "pad.echo_send",
+                                  "pad.ripple_rate",
+                                  "pad.ripple_depth",
+                                  "pad.gain",
+                                  "keys.cutoff",
+                                  "keys.pan",
+                                  "keys.resonance",
+                                  "keys.echo_send",
+                                  "keys.ripple_rate",
+                                  "keys.ripple_depth",
+                                  "keys.gain",
+                                  "bass.cutoff",
+                                  "bass.pan",
+                                  "bass.resonance",
+                                  "bass.echo_send",
+                                  "bass.ripple_rate",
+                                  "bass.ripple_depth",
+                                  "bass.gain",
+                                  "arp.cutoff",
+                                  "arp.pan",
+                                  "arp.resonance",
+                                  "arp.echo_send",
+                                  "arp.ripple_rate",
+                                  "arp.ripple_depth",
+                                  "arp.gain",
+                                  "fx.echo_feedback",
+                                  "fx.echo_tone",
+                                  "pad.detune",
+                                  "keys.index",
+                                  "keys.bend",
+                                  "keys.drive",
+                                  "arp.index",
+                                  "arp.bend",
+                                  "arp.drive"
+                                ]
+                              },
+                              "knots": {
+                                "type": "array",
+                                "minItems": 2,
+                                "maxItems": 5,
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "atFraction": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "low": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    },
+                                    "high": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "atFraction",
+                                    "low",
+                                    "high"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "target",
+                              "knots"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "durationSeconds",
+                        "tracks"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "condition",
+                    "phase",
+                    "expiresAfterSeconds",
+                    "trajectory"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "binding"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "cancel_arm"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "op",
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "type": "string",
+        "maxLength": 700
+      },
+      "nextMemory": {
+        "type": "string",
+        "maxLength": 700
+      }
+    },
+    "required": [
+      "schema",
+      "sessionId",
+      "requestId",
+      "cutoffSample",
+      "sceneRevision",
+      "edits",
+      "rationale",
+      "nextMemory"
+    ],
+    "additionalProperties": false
+  },
+  "editsSchema": {
+    "type": "array",
+    "maxItems": 16,
+    "items": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "score"
+              ]
+            },
+            "score": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tempo": {
+                      "type": "number",
+                      "minimum": 64,
+                      "maximum": 104
+                    },
+                    "chords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "Dm9",
+                          "Bb^7",
+                          "F^7",
+                          "Cadd9",
+                          "Gm9",
+                          "Am7",
+                          "Dsus2"
+                        ]
+                      },
+                      "minItems": 4,
+                      "maxItems": 8
+                    },
+                    "chordCycles": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "motif": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "arp": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "bass": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "variation": {
+                      "type": "string",
+                      "enum": [
+                        "reverse",
+                        "rotate",
+                        "answer"
+                      ]
+                    },
+                    "padLevel": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 0.08
+                    },
+                    "keysLevel": {
+                      "type": "number",
+                      "minimum": 0.015,
+                      "maximum": 0.16
+                    },
+                    "bassLevel": {
+                      "type": "number",
+                      "minimum": 0.025,
+                      "maximum": 0.18
+                    },
+                    "arpLevel": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.1
+                    }
+                  },
+                  "required": [
+                    "tempo",
+                    "chords",
+                    "chordCycles",
+                    "motif",
+                    "arp",
+                    "bass",
+                    "variation",
+                    "padLevel",
+                    "keysLevel",
+                    "bassLevel",
+                    "arpLevel"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tempo": {
+                      "type": "number",
+                      "minimum": 64,
+                      "maximum": 104
+                    },
+                    "chords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "Dm9",
+                          "Bb^7",
+                          "F^7",
+                          "Cadd9",
+                          "Gm9",
+                          "Am7",
+                          "Dsus2"
+                        ]
+                      },
+                      "minItems": 4,
+                      "maxItems": 8
+                    },
+                    "chordCycles": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "motif": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "arp": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "bass": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "variation": {
+                      "type": "string",
+                      "enum": [
+                        "reverse",
+                        "rotate",
+                        "answer"
+                      ]
+                    },
+                    "padLevel": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 0.08
+                    },
+                    "keysLevel": {
+                      "type": "number",
+                      "minimum": 0.015,
+                      "maximum": 0.16
+                    },
+                    "bassLevel": {
+                      "type": "number",
+                      "minimum": 0.025,
+                      "maximum": 0.18
+                    },
+                    "arpLevel": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.1
+                    },
+                    "keysRate": {
+                      "type": "number",
+                      "enum": [
+                        0.5,
+                        1,
+                        2,
+                        4
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tempo",
+                    "chords",
+                    "chordCycles",
+                    "motif",
+                    "arp",
+                    "bass",
+                    "variation",
+                    "padLevel",
+                    "keysLevel",
+                    "bassLevel",
+                    "arpLevel",
+                    "keysRate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tempo": {
+                      "type": "number",
+                      "minimum": 64,
+                      "maximum": 104
+                    },
+                    "chords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "Dm9",
+                          "Bb^7",
+                          "F^7",
+                          "Cadd9",
+                          "Gm9",
+                          "Am7",
+                          "Dsus2"
+                        ]
+                      },
+                      "minItems": 4,
+                      "maxItems": 8
+                    },
+                    "chordCycles": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "motif": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "arp": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "bass": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "variation": {
+                      "type": "string",
+                      "enum": [
+                        "reverse",
+                        "rotate",
+                        "answer"
+                      ]
+                    },
+                    "padLevel": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 0.08
+                    },
+                    "keysLevel": {
+                      "type": "number",
+                      "minimum": 0.015,
+                      "maximum": 0.16
+                    },
+                    "bassLevel": {
+                      "type": "number",
+                      "minimum": 0.025,
+                      "maximum": 0.18
+                    },
+                    "arpLevel": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.1
+                    },
+                    "keysCenter": {
+                      "type": "number",
+                      "minimum": 60,
+                      "maximum": 78
+                    }
+                  },
+                  "required": [
+                    "tempo",
+                    "chords",
+                    "chordCycles",
+                    "motif",
+                    "arp",
+                    "bass",
+                    "variation",
+                    "padLevel",
+                    "keysLevel",
+                    "bassLevel",
+                    "arpLevel",
+                    "keysCenter"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "tempo": {
+                      "type": "number",
+                      "minimum": 64,
+                      "maximum": 104
+                    },
+                    "chords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "Dm9",
+                          "Bb^7",
+                          "F^7",
+                          "Cadd9",
+                          "Gm9",
+                          "Am7",
+                          "Dsus2"
+                        ]
+                      },
+                      "minItems": 4,
+                      "maxItems": 8
+                    },
+                    "chordCycles": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "motif": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "arp": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "bass": {
+                      "type": "string",
+                      "maxLength": 160
+                    },
+                    "variation": {
+                      "type": "string",
+                      "enum": [
+                        "reverse",
+                        "rotate",
+                        "answer"
+                      ]
+                    },
+                    "padLevel": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 0.08
+                    },
+                    "keysLevel": {
+                      "type": "number",
+                      "minimum": 0.015,
+                      "maximum": 0.16
+                    },
+                    "bassLevel": {
+                      "type": "number",
+                      "minimum": 0.025,
+                      "maximum": 0.18
+                    },
+                    "arpLevel": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.1
+                    },
+                    "keysRate": {
+                      "type": "number",
+                      "enum": [
+                        0.5,
+                        1,
+                        2,
+                        4
+                      ]
+                    },
+                    "keysCenter": {
+                      "type": "number",
+                      "minimum": 60,
+                      "maximum": 78
+                    }
+                  },
+                  "required": [
+                    "tempo",
+                    "chords",
+                    "chordCycles",
+                    "motif",
+                    "arp",
+                    "bass",
+                    "variation",
+                    "padLevel",
+                    "keysLevel",
+                    "bassLevel",
+                    "arpLevel",
+                    "keysRate",
+                    "keysCenter"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "score"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "bind"
+              ]
+            },
+            "binding": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "left_height",
+                    "right_height",
+                    "hand_gap",
+                    "hand_nearness",
+                    "hand_speed",
+                    "left_speed",
+                    "right_speed",
+                    "head_motion",
+                    "head_speed",
+                    "stillness",
+                    "left_x",
+                    "right_x",
+                    "head_roll",
+                    "head_vx",
+                    "head_vy",
+                    "hand_balance",
+                    "finger_spread",
+                    "finger_pinch",
+                    "finger_flicker",
+                    "torso_speed",
+                    "posture_novelty",
+                    "mouth_open",
+                    "left_eye_open",
+                    "right_eye_open",
+                    "brow_height",
+                    "torso_lean",
+                    "torso_pitch",
+                    "torso_twist",
+                    "shoulder_lift",
+                    "shoulder_speed",
+                    "shoulder_tilt"
+                  ]
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "pad.cutoff",
+                    "pad.pan",
+                    "pad.resonance",
+                    "pad.ripple_rate",
+                    "pad.ripple_depth",
+                    "pad.gain",
+                    "keys.cutoff",
+                    "keys.pan",
+                    "keys.resonance",
+                    "keys.ripple_rate",
+                    "keys.ripple_depth",
+                    "keys.gain",
+                    "bass.cutoff",
+                    "bass.pan",
+                    "bass.resonance",
+                    "bass.ripple_rate",
+                    "bass.ripple_depth",
+                    "bass.gain",
+                    "arp.cutoff",
+                    "arp.pan",
+                    "arp.resonance",
+                    "arp.ripple_rate",
+                    "arp.ripple_depth",
+                    "arp.gain",
+                    "pad.echo_send",
+                    "keys.echo_send",
+                    "bass.echo_send",
+                    "arp.echo_send",
+                    "fx.echo_feedback",
+                    "fx.echo_tone",
+                    "arp.speed",
+                    "keys.degree",
+                    "pad.glide",
+                    "pad.detune",
+                    "pad.center",
+                    "pad.spread",
+                    "coupling.depth",
+                    "keys.index",
+                    "keys.bend",
+                    "keys.drive",
+                    "arp.index",
+                    "arp.bend",
+                    "arp.drive"
+                  ]
+                },
+                "low": {
+                  "type": "number",
+                  "minimum": -2.0,
+                  "maximum": 7000.0
+                },
+                "high": {
+                  "type": "number",
+                  "minimum": -2.0,
+                  "maximum": 7000.0
+                },
+                "curve": {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "square",
+                    "sqrt"
+                  ]
+                },
+                "slew": {
+                  "type": "number",
+                  "minimum": 0.008,
+                  "maximum": 0.25
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "target",
+                "low",
+                "high",
+                "curve",
+                "slew"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "op",
+            "binding"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "unbind"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "event"
+              ]
+            },
+            "binding": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "condition": {
+                      "type": "string",
+                      "enum": [
+                        "hands_together",
+                        "head_motion",
+                        "hand_motion",
+                        "head_turn",
+                        "finger_motion"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "onset",
+                        "release"
+                      ]
+                    },
+                    "lane": {
+                      "type": "string",
+                      "enum": [
+                        "pad",
+                        "keys",
+                        "bass",
+                        "arp"
+                      ]
+                    },
+                    "pattern": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "duration": {
+                      "type": "number",
+                      "minimum": 0.12,
+                      "maximum": 1.2
+                    },
+                    "strength": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 1.0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "condition",
+                    "phase",
+                    "lane",
+                    "pattern",
+                    "duration",
+                    "strength"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "condition": {
+                      "type": "string",
+                      "enum": [
+                        "hands_together",
+                        "head_motion",
+                        "hand_motion",
+                        "head_turn",
+                        "finger_motion"
+                      ]
+                    },
+                    "phase": {
+                      "type": "string",
+                      "enum": [
+                        "onset",
+                        "release"
+                      ]
+                    },
+                    "lane": {
+                      "type": "string",
+                      "enum": [
+                        "keys",
+                        "arp"
+                      ]
+                    },
+                    "pattern": {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    "duration": {
+                      "type": "number",
+                      "minimum": 0.12,
+                      "maximum": 1.2
+                    },
+                    "strength": {
+                      "type": "number",
+                      "minimum": 0.1,
+                      "maximum": 1.0
+                    },
+                    "placement": {
+                      "type": "object",
+                      "properties": {
+                        "center": {
+                          "type": "number",
+                          "minimum": 48,
+                          "maximum": 84
+                        },
+                        "low": {
+                          "type": "number",
+                          "minimum": 48,
+                          "maximum": 84
+                        },
+                        "high": {
+                          "type": "number",
+                          "minimum": 60,
+                          "maximum": 89
+                        },
+                        "stream": {
+                          "type": "string",
+                          "maxLength": 48
+                        }
+                      },
+                      "required": [
+                        "center",
+                        "low",
+                        "high",
+                        "stream"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "condition",
+                    "phase",
+                    "lane",
+                    "pattern",
+                    "duration",
+                    "strength",
+                    "placement"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "binding"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "remove_event"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "pad"
+              ]
+            },
+            "settings": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "block",
+                        "ensemble",
+                        "silent"
+                      ]
+                    },
+                    "glide": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.2
+                    },
+                    "detune": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 8
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "glide",
+                    "detune"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "block",
+                        "ensemble",
+                        "silent"
+                      ]
+                    },
+                    "glide": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1.2
+                    },
+                    "detune": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 8
+                    },
+                    "voicing": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "adaptive"
+                          ]
+                        },
+                        "center": {
+                          "type": "number",
+                          "minimum": 48,
+                          "maximum": 72
+                        },
+                        "spread": {
+                          "type": "number",
+                          "minimum": 12,
+                          "maximum": 30
+                        },
+                        "register": {
+                          "type": "string",
+                          "enum": [
+                            "low",
+                            "middle",
+                            "high"
+                          ]
+                        },
+                        "continuity": {
+                          "type": "string",
+                          "enum": [
+                            "retain",
+                            "reshape"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "center",
+                        "spread",
+                        "register",
+                        "continuity"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "glide",
+                    "detune",
+                    "voicing"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "settings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "couple"
+              ]
+            },
+            "settings": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "lane": {
+                  "type": "string",
+                  "enum": [
+                    "keys",
+                    "arp"
+                  ]
+                },
+                "degrees": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 7
+                },
+                "stepCycles": {
+                  "type": "number",
+                  "enum": [
+                    0.25,
+                    0.5,
+                    1,
+                    2
+                  ]
+                },
+                "depth": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "enabled",
+                "lane",
+                "degrees",
+                "stepCycles",
+                "depth"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "op",
+            "settings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "instrument"
+              ]
+            },
+            "lane": {
+              "type": "string",
+              "enum": [
+                "keys",
+                "arp"
+              ]
+            },
+            "settings": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "voice": {
+                      "type": "string",
+                      "enum": [
+                        "legacy",
+                        "reed"
+                      ]
+                    },
+                    "articulation": {
+                      "type": "string",
+                      "enum": [
+                        "sustain",
+                        "pluck"
+                      ]
+                    },
+                    "color": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "index": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "drive": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "glide": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.3
+                    },
+                    "release": {
+                      "type": "number",
+                      "minimum": 0.08,
+                      "maximum": 1.2
+                    }
+                  },
+                  "required": [
+                    "voice",
+                    "articulation",
+                    "color",
+                    "index",
+                    "drive",
+                    "glide",
+                    "release"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "voice": {
+                      "type": "string",
+                      "enum": [
+                        "legacy",
+                        "reed"
+                      ]
+                    },
+                    "articulation": {
+                      "type": "string",
+                      "enum": [
+                        "sustain",
+                        "pluck"
+                      ]
+                    },
+                    "color": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "index": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "drive": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "glide": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.3
+                    },
+                    "release": {
+                      "type": "number",
+                      "minimum": 0.08,
+                      "maximum": 1.2
+                    },
+                    "spectrum": {
+                      "type": "object",
+                      "properties": {
+                        "carrier": {
+                          "type": "string",
+                          "enum": [
+                            "sine",
+                            "triangle",
+                            "sawtooth"
+                          ]
+                        },
+                        "ratio": {
+                          "type": "number",
+                          "enum": [
+                            0.5,
+                            1,
+                            2,
+                            3,
+                            4
+                          ]
+                        }
+                      },
+                      "required": [
+                        "carrier",
+                        "ratio"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "voice",
+                    "articulation",
+                    "color",
+                    "index",
+                    "drive",
+                    "glide",
+                    "release",
+                    "spectrum"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "lane",
+            "settings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "trajectory"
+              ]
+            },
+            "settings": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                },
+                "durationSeconds": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 20
+                },
+                "tracks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "target": {
+                        "type": "string",
+                        "enum": [
+                          "pad.cutoff",
+                          "pad.pan",
+                          "pad.resonance",
+                          "pad.echo_send",
+                          "pad.ripple_rate",
+                          "pad.ripple_depth",
+                          "pad.gain",
+                          "keys.cutoff",
+                          "keys.pan",
+                          "keys.resonance",
+                          "keys.echo_send",
+                          "keys.ripple_rate",
+                          "keys.ripple_depth",
+                          "keys.gain",
+                          "bass.cutoff",
+                          "bass.pan",
+                          "bass.resonance",
+                          "bass.echo_send",
+                          "bass.ripple_rate",
+                          "bass.ripple_depth",
+                          "bass.gain",
+                          "arp.cutoff",
+                          "arp.pan",
+                          "arp.resonance",
+                          "arp.echo_send",
+                          "arp.ripple_rate",
+                          "arp.ripple_depth",
+                          "arp.gain",
+                          "fx.echo_feedback",
+                          "fx.echo_tone",
+                          "pad.detune",
+                          "keys.index",
+                          "keys.bend",
+                          "keys.drive",
+                          "arp.index",
+                          "arp.bend",
+                          "arp.drive"
+                        ]
+                      },
+                      "knots": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 5,
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "atFraction": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "low": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "high": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "atFraction",
+                            "low",
+                            "high"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "target",
+                      "knots"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "durationSeconds",
+                "tracks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "op",
+            "settings"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "cancel_trajectory"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "arm_trajectory"
+              ]
+            },
+            "binding": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 48
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "hands_together",
+                    "head_motion",
+                    "hand_motion",
+                    "head_turn",
+                    "finger_motion"
+                  ]
+                },
+                "phase": {
+                  "type": "string",
+                  "enum": [
+                    "onset",
+                    "release"
+                  ]
+                },
+                "expiresAfterSeconds": {
+                  "type": "number",
+                  "minimum": 2,
+                  "maximum": 20
+                },
+                "trajectory": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 48
+                    },
+                    "durationSeconds": {
+                      "type": "number",
+                      "minimum": 2,
+                      "maximum": 20
+                    },
+                    "tracks": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "target": {
+                            "type": "string",
+                            "enum": [
+                              "pad.cutoff",
+                              "pad.pan",
+                              "pad.resonance",
+                              "pad.echo_send",
+                              "pad.ripple_rate",
+                              "pad.ripple_depth",
+                              "pad.gain",
+                              "keys.cutoff",
+                              "keys.pan",
+                              "keys.resonance",
+                              "keys.echo_send",
+                              "keys.ripple_rate",
+                              "keys.ripple_depth",
+                              "keys.gain",
+                              "bass.cutoff",
+                              "bass.pan",
+                              "bass.resonance",
+                              "bass.echo_send",
+                              "bass.ripple_rate",
+                              "bass.ripple_depth",
+                              "bass.gain",
+                              "arp.cutoff",
+                              "arp.pan",
+                              "arp.resonance",
+                              "arp.echo_send",
+                              "arp.ripple_rate",
+                              "arp.ripple_depth",
+                              "arp.gain",
+                              "fx.echo_feedback",
+                              "fx.echo_tone",
+                              "pad.detune",
+                              "keys.index",
+                              "keys.bend",
+                              "keys.drive",
+                              "arp.index",
+                              "arp.bend",
+                              "arp.drive"
+                            ]
+                          },
+                          "knots": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 5,
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "atFraction": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "low": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "high": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "atFraction",
+                                "low",
+                                "high"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "target",
+                          "knots"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "durationSeconds",
+                    "tracks"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "condition",
+                "phase",
+                "expiresAfterSeconds",
+                "trajectory"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "op",
+            "binding"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "cancel_arm"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "op",
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "eventPlacementMeaning": "Optional keys/arp event placement {center,low,high,stream} chooses a legal root octave by whole literal phrase midpoint distance to authored MIDI center inside hard low/high bounds. Ordered current-chord degrees/intervals and full pattern extent are preserved; impossible geometry rejects the entire admission before mutation. Same-chord/same-pattern/placement committed anchors remain; new chord/phrase centers do not inherit an accidental last high note. Named stream intentionally shares pitch history and owned instrument legato only among events on the SAME lane; event occurrence cursors remain per binding. A distinct stream separates roles; continuing patterns never share it. No placement preserves old register/history/identity exactly. The lane selects its existing optional instrument, not a new sound or binding.",
+    "effectsMeaning": "Existing bus resonance (Biquad Q .35..5, default .6) and echo_send0..1 are continuous live targets. Echo sends default1 for keys/arp and0 for pad/bass. fx.echo_feedback0...55 (default .27) and fx.echo_tone500..7000Hz (default2600) modulate the existing .375s delay/.14 return loop, including already ringing tails. Send0 stops new feed, not existing tails. Fresh body routes and normalized trajectories may choose any of these; stale/unbound returns to defaults through existing smoothing. No mappings, extra effects engine, delay-time changes or new notes are installed.",
+    "sources": {
+      "left_height": [
+        0.0,
+        1.0
+      ],
+      "right_height": [
+        0.0,
+        1.0
+      ],
+      "hand_gap": [
+        0.0,
+        1.0
+      ],
+      "hand_nearness": [
+        0.0,
+        1.0
+      ],
+      "hand_speed": [
+        0.0,
+        1.0
+      ],
+      "left_speed": [
+        0.0,
+        1.0
+      ],
+      "right_speed": [
+        0.0,
+        1.0
+      ],
+      "head_motion": [
+        0.0,
+        1.0
+      ],
+      "head_speed": [
+        0.0,
+        1.0
+      ],
+      "stillness": [
+        0.0,
+        1.0
+      ],
+      "left_x": [
+        -1.0,
+        1.0
+      ],
+      "right_x": [
+        -1.0,
+        1.0
+      ],
+      "head_roll": [
+        -1.0,
+        1.0
+      ],
+      "head_vx": [
+        -1.0,
+        1.0
+      ],
+      "head_vy": [
+        -1.0,
+        1.0
+      ],
+      "hand_balance": [
+        -1.0,
+        1.0
+      ],
+      "finger_spread": [
+        0.0,
+        1.0
+      ],
+      "finger_pinch": [
+        0.0,
+        1.0
+      ],
+      "finger_flicker": [
+        0.0,
+        1.0
+      ],
+      "torso_speed": [
+        0.0,
+        1.0
+      ],
+      "posture_novelty": [
+        0.0,
+        1.0
+      ],
+      "mouth_open": [
+        0.0,
+        1.0
+      ],
+      "left_eye_open": [
+        0.0,
+        1.0
+      ],
+      "right_eye_open": [
+        0.0,
+        1.0
+      ],
+      "brow_height": [
+        0.0,
+        1.0
+      ],
+      "torso_lean": [
+        -1.0,
+        1.0
+      ],
+      "torso_pitch": [
+        -1.0,
+        1.0
+      ],
+      "torso_twist": [
+        -1.0,
+        1.0
+      ],
+      "shoulder_lift": [
+        0.0,
+        1.0
+      ],
+      "shoulder_speed": [
+        0.0,
+        1.0
+      ],
+      "shoulder_tilt": [
+        -1.0,
+        1.0
+      ]
+    },
+    "sourceMeanings": {
+      "shoulder_lift": "Image-plane shrug: vertical ear-midpoint to shoulder-midpoint distance / shoulder width, fixed ratio .60 (0, shoulders low) to .20 (1, shoulders raised toward the ears). A lowered or raised head changes it too; not a personalized neutral, tension or emotion.",
+      "shoulder_tilt": "Signed image-plane height difference between pose shoulders 11 and 12 / shoulder width; +/-1 at half a shoulder width (about 30 degrees). Positive means landmark 11 (anatomical left) is lower in the image.",
+      "shoulder_speed": "Image-plane speed of the shoulder midpoint in shoulder widths per second; 1 means at least 2 widths/s. Whole upper-body sway, bounce or step, including camera-relative travel; unavailable on tracking gaps.",
+      "finger_spread": "Maximum adjacent-fingertip separation / palm width across uniquely associated real hand meshes; fixed ratio .30..90.",
+      "finger_pinch": "Maximum thumb/index closeness across associated hand meshes; 1 means tip gap zero, 0 means gap at least1.5 palm widths.",
+      "finger_flicker": "Intrinsic fingertip/palm shape velocity, excluding rigid translation/rotation/uniform scale; 1 means at least3 palm-shape units/s. Unavailable on identity/gap transitions.",
+      "torso_lean": "Signed world shoulder-midpoint lateral lean relative to hip midpoint; +/-1 at45degrees.",
+      "torso_pitch": "Signed world shoulder-midpoint depth lean relative to hip midpoint; +/-1 at45degrees.",
+      "torso_twist": "Signed shoulder-vs-hip yaw difference; +/-1 at60degrees, not whole-body camera yaw.",
+      "torso_speed": "RMS rate of torso lean/pitch/twist in their normalized ranges; 1 means at least3 units/s.",
+      "posture_novelty": "Fraction of current standardized body deviation outside the frozen past-only PCA vocabulary; not emotion, limb identity or movement intensity. Requires10s continuous supported warmup.",
+      "mouth_open": "Real face mesh inner-lip gap / mouth width; fixed0..0.6 ratio, not speech or emotion.",
+      "left_eye_open": "Anatomical MediaPipe left eye (362/263), not image-left: eyelid aperture / eye width, fixed EAR .13 to .60. Missing mesh is unknown, not a blink; no attention/gaze inference.",
+      "right_eye_open": "Anatomical MediaPipe right eye (33/133), not image-right: independently measured eyelid aperture / eye width, fixed EAR .13 to .60.",
+      "brow_height": "Bilateral brow-to-eye-center distance / eye width; 1 means1.5 eye widths. Geometric height, not emotion or a personalized neutral baseline.",
+      "left_height": "left height (existing pose-based control)",
+      "right_height": "right height (existing pose-based control)",
+      "hand_gap": "hand gap (existing pose-based control)",
+      "hand_nearness": "hand nearness (existing pose-based control)",
+      "hand_speed": "hand speed (existing pose-based control)",
+      "left_speed": "left speed (existing pose-based control)",
+      "right_speed": "right speed (existing pose-based control)",
+      "head_motion": "head motion (existing pose-based control)",
+      "head_speed": "head speed (existing pose-based control)",
+      "stillness": "stillness (existing pose-based control)",
+      "left_x": "left x (existing pose-based control)",
+      "right_x": "right x (existing pose-based control)",
+      "head_roll": "head roll (existing pose-based control)",
+      "head_vx": "head vx (existing pose-based control)",
+      "head_vy": "head vy (existing pose-based control)",
+      "hand_balance": "hand balance (existing pose-based control)"
+    },
+    "targets": {
+      "pad.cutoff": [
+        250.0,
+        6500.0,
+        1800.0
+      ],
+      "pad.pan": [
+        -0.75,
+        0.75,
+        0.0
+      ],
+      "pad.resonance": [
+        0.35,
+        5.0,
+        0.6
+      ],
+      "pad.ripple_rate": [
+        0.25,
+        18.0,
+        2.0
+      ],
+      "pad.ripple_depth": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "pad.gain": [
+        0.1,
+        1.0,
+        1.0
+      ],
+      "keys.cutoff": [
+        250.0,
+        6500.0,
+        1800.0
+      ],
+      "keys.pan": [
+        -0.75,
+        0.75,
+        0.0
+      ],
+      "keys.resonance": [
+        0.35,
+        5.0,
+        0.6
+      ],
+      "keys.ripple_rate": [
+        0.25,
+        18.0,
+        2.0
+      ],
+      "keys.ripple_depth": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "keys.gain": [
+        0.1,
+        1.0,
+        1.0
+      ],
+      "bass.cutoff": [
+        250.0,
+        6500.0,
+        1800.0
+      ],
+      "bass.pan": [
+        -0.75,
+        0.75,
+        0.0
+      ],
+      "bass.resonance": [
+        0.35,
+        5.0,
+        0.6
+      ],
+      "bass.ripple_rate": [
+        0.25,
+        18.0,
+        2.0
+      ],
+      "bass.ripple_depth": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "bass.gain": [
+        0.1,
+        1.0,
+        1.0
+      ],
+      "arp.cutoff": [
+        250.0,
+        6500.0,
+        1800.0
+      ],
+      "arp.pan": [
+        -0.75,
+        0.75,
+        0.0
+      ],
+      "arp.resonance": [
+        0.35,
+        5.0,
+        0.6
+      ],
+      "arp.ripple_rate": [
+        0.25,
+        18.0,
+        2.0
+      ],
+      "arp.ripple_depth": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "arp.gain": [
+        0.1,
+        1.0,
+        1.0
+      ],
+      "pad.echo_send": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "keys.echo_send": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "bass.echo_send": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "arp.echo_send": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "fx.echo_feedback": [
+        0.0,
+        0.55,
+        0.27
+      ],
+      "fx.echo_tone": [
+        500.0,
+        7000.0,
+        2600.0
+      ],
+      "arp.speed": [
+        0.5,
+        4.0,
+        1.0
+      ],
+      "keys.degree": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "pad.glide": [
+        0.0,
+        1.2,
+        0.3
+      ],
+      "pad.detune": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "pad.center": [
+        48.0,
+        72.0,
+        60.0
+      ],
+      "pad.spread": [
+        12.0,
+        30.0,
+        18.0
+      ],
+      "coupling.depth": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "keys.index": [
+        0.0,
+        2.0,
+        0.5
+      ],
+      "keys.bend": [
+        -2.0,
+        2.0,
+        0.0
+      ],
+      "keys.drive": [
+        0.0,
+        1.0,
+        0.15
+      ],
+      "arp.index": [
+        0.0,
+        2.0,
+        0.5
+      ],
+      "arp.bend": [
+        -2.0,
+        2.0,
+        0.0
+      ],
+      "arp.drive": [
+        0.0,
+        1.0,
+        0.15
+      ]
+    },
+    "conditions": {
+      "hands_together": [
+        "onset",
+        "release"
+      ],
+      "head_motion": [
+        "onset",
+        "release"
+      ],
+      "hand_motion": [
+        "onset",
+        "release"
+      ],
+      "head_turn": [
+        "onset"
+      ],
+      "finger_motion": [
+        "onset",
+        "release"
+      ]
+    },
+    "conditionMeanings": {
+      "hands_together": "Shoulder-normalized pose-wrist proximity enters/leaves a held compact gate; not measured palm contact or inferred prayer intent.",
+      "head_motion": "Hysteretic gate on shoulder-relative head translation speed or image-plane ear-roll speed. Release requires supported low motion; lost means unavailable tracking.",
+      "hand_motion": "Hysteretic gate on supported shoulder-relative pose-wrist speed. Release is supported low motion; lost is unavailable tracking.",
+      "head_turn": "Historical name: a reversal of vertical shoulder-relative head velocity above threshold, with a120ms refractory interval. This is a nod-direction accent, NOT measured left/right yaw or face orientation.",
+      "finger_motion": "Gate on guarded intrinsic21-point hand-shape velocity; fragmented tracks reset derivatives. Not ground-truth intentional finger flicker; lost is not release."
+    },
+    "chords": [
+      "Dm9",
+      "Bb^7",
+      "F^7",
+      "Cadd9",
+      "Gm9",
+      "Am7",
+      "Dsus2"
+    ],
+    "trajectory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 20
+        },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "enum": [
+                  "pad.cutoff",
+                  "pad.pan",
+                  "pad.resonance",
+                  "pad.echo_send",
+                  "pad.ripple_rate",
+                  "pad.ripple_depth",
+                  "pad.gain",
+                  "keys.cutoff",
+                  "keys.pan",
+                  "keys.resonance",
+                  "keys.echo_send",
+                  "keys.ripple_rate",
+                  "keys.ripple_depth",
+                  "keys.gain",
+                  "bass.cutoff",
+                  "bass.pan",
+                  "bass.resonance",
+                  "bass.echo_send",
+                  "bass.ripple_rate",
+                  "bass.ripple_depth",
+                  "bass.gain",
+                  "arp.cutoff",
+                  "arp.pan",
+                  "arp.resonance",
+                  "arp.echo_send",
+                  "arp.ripple_rate",
+                  "arp.ripple_depth",
+                  "arp.gain",
+                  "fx.echo_feedback",
+                  "fx.echo_tone",
+                  "pad.detune",
+                  "keys.index",
+                  "keys.bend",
+                  "keys.drive",
+                  "arp.index",
+                  "arp.bend",
+                  "arp.drive"
+                ]
+              },
+              "knots": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 5,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "atFraction": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "low": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "high": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "atFraction",
+                    "low",
+                    "high"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "target",
+              "knots"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "durationSeconds",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "armTrajectory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "condition": {
+          "type": "string",
+          "enum": [
+            "hands_together",
+            "head_motion",
+            "hand_motion",
+            "head_turn",
+            "finger_motion"
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "onset",
+            "release"
+          ]
+        },
+        "expiresAfterSeconds": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 20
+        },
+        "trajectory": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "durationSeconds": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 20
+            },
+            "tracks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string",
+                    "enum": [
+                      "pad.cutoff",
+                      "pad.pan",
+                      "pad.resonance",
+                      "pad.echo_send",
+                      "pad.ripple_rate",
+                      "pad.ripple_depth",
+                      "pad.gain",
+                      "keys.cutoff",
+                      "keys.pan",
+                      "keys.resonance",
+                      "keys.echo_send",
+                      "keys.ripple_rate",
+                      "keys.ripple_depth",
+                      "keys.gain",
+                      "bass.cutoff",
+                      "bass.pan",
+                      "bass.resonance",
+                      "bass.echo_send",
+                      "bass.ripple_rate",
+                      "bass.ripple_depth",
+                      "bass.gain",
+                      "arp.cutoff",
+                      "arp.pan",
+                      "arp.resonance",
+                      "arp.echo_send",
+                      "arp.ripple_rate",
+                      "arp.ripple_depth",
+                      "arp.gain",
+                      "fx.echo_feedback",
+                      "fx.echo_tone",
+                      "pad.detune",
+                      "keys.index",
+                      "keys.bend",
+                      "keys.drive",
+                      "arp.index",
+                      "arp.bend",
+                      "arp.drive"
+                    ]
+                  },
+                  "knots": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "atFraction": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "low": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "high": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "atFraction",
+                        "low",
+                        "high"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "target",
+                  "knots"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "durationSeconds",
+            "tracks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "condition",
+        "phase",
+        "expiresAfterSeconds",
+        "trajectory"
+      ],
+      "additionalProperties": false
+    },
+    "trajectoryTargets": [
+      "pad.cutoff",
+      "pad.pan",
+      "pad.resonance",
+      "pad.echo_send",
+      "pad.ripple_rate",
+      "pad.ripple_depth",
+      "pad.gain",
+      "keys.cutoff",
+      "keys.pan",
+      "keys.resonance",
+      "keys.echo_send",
+      "keys.ripple_rate",
+      "keys.ripple_depth",
+      "keys.gain",
+      "bass.cutoff",
+      "bass.pan",
+      "bass.resonance",
+      "bass.echo_send",
+      "bass.ripple_rate",
+      "bass.ripple_depth",
+      "bass.gain",
+      "arp.cutoff",
+      "arp.pan",
+      "arp.resonance",
+      "arp.echo_send",
+      "arp.ripple_rate",
+      "arp.ripple_depth",
+      "arp.gain",
+      "fx.echo_feedback",
+      "fx.echo_tone",
+      "pad.detune",
+      "keys.index",
+      "keys.bend",
+      "keys.drive",
+      "arp.index",
+      "arp.bend",
+      "arp.drive"
+    ],
+    "trajectoryMeaning": "Optional trajectory runs one finite2..20s path over1..4 existing continuous targets. Knots are normalized low/high bands, strictly ordered0\u21921 with identity[0,1] at both ends. Resolve fresh body/authored base b first, then compose low(t)+b*(high(t)-low(t)) and map through the target registry physical bounds with existing smoothing. Body direction remains; narrow bands reduce bodily leverage deliberately. Completion/cancel restores CURRENT body/default, never a stored value. New path replaces the old; identical ID/content reissue never restarts, changed content under the same ID rejects. Runtime instance/lifecycle receipts distinguish applied/completed/cancelled. arm_trajectory prepares one fresh occurrence-triggered instance, expires byTTL or shared-scene deadline, firesonce without a model call, and remains terminal on identical reissue. A fresh armID explicitly rearms the same immutable trajectory template. Stale/duplicate/pre-arm/lost qualifications never fire; matching tracking loss and sourceend cancel pending arms. cancel_arm and cancel_trajectory are explicit. These operations do not alter recurring note events, scores, instruments or pad settings. All commands in an admission preflight atomically. No trajectory, arm or target assignment exists unless authored.",
+    "keysCenterMeaning": "Optional score.keysCenter60..78 chooses a keys PATTERN legal root octave by minimum distance between whole reserved phrase midpoint and this authored MIDI center. Includes the complete degree/body/coupling extent; no clipping/folding. Retain an already committed same-chord/same-phrase anchor; on a new chord/phrase choose from center rather than last note, preventing accidental ratchet. Explicit center edits define a new phrase-anchor identity at the admitted score boundary. Gesture note placement is unchanged. Absent keysCenter retains old placement exactly. Pitch receipts expose center, midpoint, candidates and costs.",
+    "instrument": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "type": "string",
+              "enum": [
+                "legacy",
+                "reed"
+              ]
+            },
+            "articulation": {
+              "type": "string",
+              "enum": [
+                "sustain",
+                "pluck"
+              ]
+            },
+            "color": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "index": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "drive": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "glide": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.3
+            },
+            "release": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 1.2
+            }
+          },
+          "required": [
+            "voice",
+            "articulation",
+            "color",
+            "index",
+            "drive",
+            "glide",
+            "release"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "type": "string",
+              "enum": [
+                "legacy",
+                "reed"
+              ]
+            },
+            "articulation": {
+              "type": "string",
+              "enum": [
+                "sustain",
+                "pluck"
+              ]
+            },
+            "color": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "index": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "drive": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "glide": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.3
+            },
+            "release": {
+              "type": "number",
+              "minimum": 0.08,
+              "maximum": 1.2
+            },
+            "spectrum": {
+              "type": "object",
+              "properties": {
+                "carrier": {
+                  "type": "string",
+                  "enum": [
+                    "sine",
+                    "triangle",
+                    "sawtooth"
+                  ]
+                },
+                "ratio": {
+                  "type": "number",
+                  "enum": [
+                    0.5,
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              },
+              "required": [
+                "carrier",
+                "ratio"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "voice",
+            "articulation",
+            "color",
+            "index",
+            "drive",
+            "glide",
+            "release",
+            "spectrum"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "instrumentMeaning": "Optional instrument edit selects keys or arp voice: legacy preserves existing DSP; reed is the compatible enum for an owned two-oscillator FM/subtractive voice through the existing lane bus. Optional spectrum {carrier:sine|triangle|sawtooth,ratio:.5|1|2|3|4} selects actual carrier shape and FM-operator/carrier frequency ratio. Absent spectrum preserves the exact existing custom harmonic carrier and ratio2. Ratios are discrete harmonic/suboctave families, not arbitrary inharmonic tuning; nominal chord MIDI is unchanged, though the strongest partial can differ. Shape/ratio edits create a new source generation at the admission boundary, finitely releasing old held voices; new notes use the new spectrum and normal legato resumes within it. Shape/ratio are configuration, not new continuous targets. Both FM and carrier keep the selected ratio through authored glide and live semitone bend. sustain uses a continuous gate/portamento across overlapping or abutting notes in the same independent pattern/event-binding stream; gaps/pluck reattack. color controls resonant lowpass, index FM depth, drive soft saturation, glide finite pitch travel, release finite tail. New live targets lane.index/lane.bend/lane.drive affect already sounding owned voices and tails at nominal10ms updates with smoothing; bend is +/-2 semitones on both FM/carrier, authored base0. Stale/unbound targets return to authored index/drive and bend0. No instrument or body mapping is installed by default. Mode switches retire private legacy epochs permanently and release owned voices; unsupported old-chord holds retire finitely. Instrument receipts report nodes, envelopes, legato, curves, control targets, requested stops and observed ends. legacy_instrument overrides only new DSP; instrument_expression_held keeps reed but neutralizes ONLY new expression routes to authored values. Existing body buses, harmonic degrees, coupling/event policy and all onsets remain active.",
+    "melodicPace": "Optional score.keysRate .5/1/2/4 multiplies the existing two-cycle keys phrase; absent means1 and old score behavior. Related multi-cell literal phrases can develop from initialization without awaiting another model edit. Actual coupling history/coverage reports realized pattern onsets/cells; a currently selected cell does not prove its notes sounded.",
+    "coupling": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "lane": {
+          "type": "string",
+          "enum": [
+            "keys",
+            "arp"
+          ]
+        },
+        "degrees": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 7
+        },
+        "stepCycles": {
+          "type": "number",
+          "enum": [
+            0.25,
+            0.5,
+            1,
+            2
+          ]
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "enabled",
+        "lane",
+        "degrees",
+        "stepCycles",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "couplingMeaning": "Optional couple edit commissions an internal held degree sequence for ONLY the continuing keys or arp pattern. It creates no attacks or bindings and never changes gesture phrases. At a scheduled note onset, cursor=floor(phase), cell=cursor modulo sequence length, heldDegree=degrees[cell], and integer offset=round(heldDegree*effectiveDepth) is added before ordered current-chord pitch placement. Phase integrates cycles/stepCycles; first commission phase0 begins at initial0 or the first unsent scheduling boundary after admission. Every subsequent settings/rate/depth/score/route change preserves fractional phase; disabled still advances. Optional coupling.depth body route overrides authored depth only while fresh; binding alone cannot enable a component. Missing/stale tracking returns to authored depth. Already submitted notes are never reinterpreted. Full maximum potential offset is reserved even when disabled or diagnostic, including keys body-degree0..3, over all chords in the proposed/active score geometries; incompatible wide patterns reject atomically, never fold/clip notes. Prefer compact degrees0..1 or0..2 with a related short coupling sequence initially. Current coupling state, immutable coupling.applied epochs and coupling.sampled/note provenance expose timing, held values and actual offsets. coupling_disabled preserves phase, reservation, policy and all other music but bypasses the degree offset. No coupling exists before you choose it; choose/disable it when musically useful, not as a compulsory novelty.",
+    "pad": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "block",
+                "ensemble",
+                "silent"
+              ]
+            },
+            "glide": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1.2
+            },
+            "detune": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "mode",
+            "glide",
+            "detune"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "block",
+                "ensemble",
+                "silent"
+              ]
+            },
+            "glide": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1.2
+            },
+            "detune": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8
+            },
+            "voicing": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "adaptive"
+                  ]
+                },
+                "center": {
+                  "type": "number",
+                  "minimum": 48,
+                  "maximum": 72
+                },
+                "spread": {
+                  "type": "number",
+                  "minimum": 12,
+                  "maximum": 30
+                },
+                "register": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "middle",
+                    "high"
+                  ]
+                },
+                "continuity": {
+                  "type": "string",
+                  "enum": [
+                    "retain",
+                    "reshape"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "center",
+                "spread",
+                "register",
+                "continuity"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mode",
+            "glide",
+            "detune",
+            "voicing"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "padMeaning": "Optional pad edit settings choose block (existing articulated chords), ensemble (persistent phase-continuous voiced harmony), or silent (score pad only; optional pad gesture commissions remain separate). Missing pad settings preserve block behavior. Ensemble retains exact common pitches and moves remaining voices with minimum total semitone assignment among existing target voicings, using finite glide0..1.2s. detune0..8 means symmetric +/- cents around each nominal voice, not Hz. pad.detune routes reach already held voices; pad.glide routes are sampled at the next harmonic transition. Unbound/stale routes return to authored settings. No gesture route is installed. Mode changes use a finite handover and permanently retire obsolete block-score epochs, preserving pad gesture tails. legacy_pad diagnostic forces ensemble to original block behavior. actual.pad.submittedMode/submittedApplyAt expose future submitted commands; effectiveMode/currentAudioClockMode follow commands at or before the audio clock, not measured audibility. targetMidi names a submitted destination, not an attack. Voice/gate/curve receipts distinguish starts, holds, moves, releases, scheduled stop and observed end; a held common tone is not a new attack.",
+    "sustainedVoicing": {
+      "settings": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "adaptive"
+            ]
+          },
+          "center": {
+            "type": "number",
+            "minimum": 48,
+            "maximum": 72
+          },
+          "spread": {
+            "type": "number",
+            "minimum": 12,
+            "maximum": 30
+          },
+          "register": {
+            "type": "string",
+            "enum": [
+              "low",
+              "middle",
+              "high"
+            ]
+          },
+          "continuity": {
+            "type": "string",
+            "enum": [
+              "retain",
+              "reshape"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "center",
+          "spread",
+          "register",
+          "continuity"
+        ],
+        "additionalProperties": false
+      },
+      "registers": {
+        "low": [
+          36,
+          72
+        ],
+        "middle": [
+          43,
+          79
+        ],
+        "high": [
+          48,
+          84
+        ]
+      },
+      "weights": {
+        "retain": {
+          "movement": 1.0,
+          "center": 0.8,
+          "spread": 0.4,
+          "crowding": 0.6,
+          "crossings": 6.0,
+          "lostCommon": 2.0
+        },
+        "reshape": {
+          "movement": 0.25,
+          "center": 2.0,
+          "spread": 1.0,
+          "crowding": 0.6,
+          "crossings": 6.0,
+          "lostCommon": 0.0
+        }
+      },
+      "authority": "Optional voicing object in the SAME pad edit activates adaptive placement only for ensemble. Old three-field settings retain exact fixed-target behavior. Remove the voicing object to restore fixed targets. No notes, routes or interventions are added implicitly.",
+      "meaning": "Select distinct octave-equivalent notes preserving the actual chord voicing pitch-class MULTISET and cardinality, including doubled classes. center is preferred mean MIDI; spread is preferred highest-minus-lowest semitones; register supplies hard voice bounds. Center/spread are soft preferences, not guaranteed endpoints. retain weights continuity and existing common tones; reshape weights explicit geometry more and permits deliberate redistribution. Neither forces small leaps or randomly moves voices.",
+      "cost": "movement=sum absolute assigned semitone moves using the SAME common-first/minimum-move assignment as actual ensemble execution; center=absolute mean deviation; spread=absolute span deviation; crowding=sum max(0,3-adjacentGap) for lower notes below60; crossings=count inverted assigned-voice pairs; lostCommon=available exact common pitches not retained. Multiply by declared continuity weights, sum, deterministic lexicographic pitch tie-break. Costs describe this choice, not beauty.",
+      "timing": "Optional pad.center/pad.spread routes are sampled at harmonic transitions. Explicit voicing-setting edits can revoice at the next scheduling boundary using existing gates and finite glide. Continuous route changes alone never repitch a held chord between transitions. Missing/stale routes return to authored geometry. Candidate pitch grids are cached; measured searchMs and considered candidates are traced.",
+      "evidence": "ensemble.voicing receipts contain original/selected pitches, exact pitch-class multiset, bounds, requested/achieved geometry, current voice pitches, executed-assignment plan, cost components/weights, runner-up and search time. legacy_voicing disables ONLY adaptive placement, keeping the ensemble performer, glide/detune, gates and actual policy."
+    },
+    "noteMeaning": "Single integers0..6 select current-chord tones, not chromatic MIDI. Foreground keys/arp use ascending root-first chord pitch classes and extend upward by octaves: Dsus2 degrees0..6 are D E A D E A D; Dm9 starts D E F A C D E. Thus 2 1 descends within an anchored phrase, and 0 6 deliberately leaps. Bass retains the root-containing bass voicing dictionary. ~ is a rest. [] groups time; <> alternates cycles. Score cycles follow the continuing clock; event cycles follow accepted occurrences of that binding. Maximum48steps/depth3. All pitched lanes share harmony.",
+    "foregroundPitch": {
+      "orderedIntervals": {
+        "Dm9": [
+          0,
+          2,
+          3,
+          7,
+          10
+        ],
+        "Bb^7": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "F^7": [
+          0,
+          4,
+          7,
+          11
+        ],
+        "Cadd9": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "Gm9": [
+          0,
+          2,
+          3,
+          7,
+          10
+        ],
+        "Am7": [
+          0,
+          3,
+          7,
+          10
+        ],
+        "Dsus2": [
+          0,
+          2,
+          7
+        ]
+      },
+      "registers": {
+        "keys": [
+          48,
+          89
+        ],
+        "arp": [
+          53,
+          89
+        ]
+      },
+      "placement": "One root octave is retained per independent event binding or pattern lane while chord and authored pattern stay unchanged. Whole-pattern degree extent must fit its register; keys patterns reserve the full0..3 body degree shift. No note is clipped, folded or independently pulled to a nearer chord tone. Chord or pattern changes choose the legal octave closest to that voice latest known scheduled pitch at or before this onset (initial keys69/arp74); ties choose the lower octave. Already submitted later notes cannot be repitched: their same-chord/phrase anchor is retained if necessary, explicitly traced as an exception to a new nearest-octave choice. Larger authored degree gaps retain their exact ordered-tone interval within the same chord/anchor.",
+      "evidence": "Foreground notes and pitch.placed receipts expose requestedDegree, bodyDegree, effectiveDegree, chord, extent, voice, previousPitch/previousOnset, targetPitch, rootAnchor, placedPitch, register, candidate costs and rule. previousBasis describes chronological scheduled-note evidence, not measured audio. anchorBasis/anchorSelectedForOnset disclose previously submitted later-onset anchor reuse. legacy_pitch declares the former voicing/folding comparison; it is not normal behavior."
+    },
+    "eventPhrases": {
+      "notation": "An optional multi-cell phrase such as <[0 ~ 2] [1 3 ~] [2 ~ 0] [0 ~ ~]> advances one cell per fresh matching event. Related call, continuation, answer and space can develop the gesture identity. Choose the notes, rhythm, rest and policy yourself; plain patterns still repeat.",
+      "memory": "Each event binding has an independent nextCycle, exposed in music.actual.eventPhrases. Unchanged bindings preserve it across score/CV/other-binding edits. Changing any field of an event binding resets it to zero; removal discards it. An unchanged reissued binding preserves it.",
+      "admission": "Only a fresh accepted matching occurrence advances the cursor, including an intentional rest cell. Lost, stale, future, duplicate and unbound events do not advance it. A non-rest first step attacks immediately; initial or internal rests are intentional authored delays. No hidden notes are added.",
+      "evidence": "event.fired receipts expose phrase.cursor, the actual Strudel phrase.cycle, nextCycle and realized cell degree/offset/length. Gesture notes retain phrase provenance. A declared phrase_restart diagnostic queries cell zero while tracing the would-have cursor."
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tempo": {
+              "type": "number",
+              "minimum": 64,
+              "maximum": 104
+            },
+            "chords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Dm9",
+                  "Bb^7",
+                  "F^7",
+                  "Cadd9",
+                  "Gm9",
+                  "Am7",
+                  "Dsus2"
+                ]
+              },
+              "minItems": 4,
+              "maxItems": 8
+            },
+            "chordCycles": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                4
+              ]
+            },
+            "motif": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "arp": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "bass": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "variation": {
+              "type": "string",
+              "enum": [
+                "reverse",
+                "rotate",
+                "answer"
+              ]
+            },
+            "padLevel": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.08
+            },
+            "keysLevel": {
+              "type": "number",
+              "minimum": 0.015,
+              "maximum": 0.16
+            },
+            "bassLevel": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.18
+            },
+            "arpLevel": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1
+            }
+          },
+          "required": [
+            "tempo",
+            "chords",
+            "chordCycles",
+            "motif",
+            "arp",
+            "bass",
+            "variation",
+            "padLevel",
+            "keysLevel",
+            "bassLevel",
+            "arpLevel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tempo": {
+              "type": "number",
+              "minimum": 64,
+              "maximum": 104
+            },
+            "chords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Dm9",
+                  "Bb^7",
+                  "F^7",
+                  "Cadd9",
+                  "Gm9",
+                  "Am7",
+                  "Dsus2"
+                ]
+              },
+              "minItems": 4,
+              "maxItems": 8
+            },
+            "chordCycles": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                4
+              ]
+            },
+            "motif": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "arp": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "bass": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "variation": {
+              "type": "string",
+              "enum": [
+                "reverse",
+                "rotate",
+                "answer"
+              ]
+            },
+            "padLevel": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.08
+            },
+            "keysLevel": {
+              "type": "number",
+              "minimum": 0.015,
+              "maximum": 0.16
+            },
+            "bassLevel": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.18
+            },
+            "arpLevel": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1
+            },
+            "keysRate": {
+              "type": "number",
+              "enum": [
+                0.5,
+                1,
+                2,
+                4
+              ]
+            }
+          },
+          "required": [
+            "tempo",
+            "chords",
+            "chordCycles",
+            "motif",
+            "arp",
+            "bass",
+            "variation",
+            "padLevel",
+            "keysLevel",
+            "bassLevel",
+            "arpLevel",
+            "keysRate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tempo": {
+              "type": "number",
+              "minimum": 64,
+              "maximum": 104
+            },
+            "chords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Dm9",
+                  "Bb^7",
+                  "F^7",
+                  "Cadd9",
+                  "Gm9",
+                  "Am7",
+                  "Dsus2"
+                ]
+              },
+              "minItems": 4,
+              "maxItems": 8
+            },
+            "chordCycles": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                4
+              ]
+            },
+            "motif": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "arp": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "bass": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "variation": {
+              "type": "string",
+              "enum": [
+                "reverse",
+                "rotate",
+                "answer"
+              ]
+            },
+            "padLevel": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.08
+            },
+            "keysLevel": {
+              "type": "number",
+              "minimum": 0.015,
+              "maximum": 0.16
+            },
+            "bassLevel": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.18
+            },
+            "arpLevel": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1
+            },
+            "keysCenter": {
+              "type": "number",
+              "minimum": 60,
+              "maximum": 78
+            }
+          },
+          "required": [
+            "tempo",
+            "chords",
+            "chordCycles",
+            "motif",
+            "arp",
+            "bass",
+            "variation",
+            "padLevel",
+            "keysLevel",
+            "bassLevel",
+            "arpLevel",
+            "keysCenter"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tempo": {
+              "type": "number",
+              "minimum": 64,
+              "maximum": 104
+            },
+            "chords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Dm9",
+                  "Bb^7",
+                  "F^7",
+                  "Cadd9",
+                  "Gm9",
+                  "Am7",
+                  "Dsus2"
+                ]
+              },
+              "minItems": 4,
+              "maxItems": 8
+            },
+            "chordCycles": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                4
+              ]
+            },
+            "motif": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "arp": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "bass": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "variation": {
+              "type": "string",
+              "enum": [
+                "reverse",
+                "rotate",
+                "answer"
+              ]
+            },
+            "padLevel": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.08
+            },
+            "keysLevel": {
+              "type": "number",
+              "minimum": 0.015,
+              "maximum": 0.16
+            },
+            "bassLevel": {
+              "type": "number",
+              "minimum": 0.025,
+              "maximum": 0.18
+            },
+            "arpLevel": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.1
+            },
+            "keysRate": {
+              "type": "number",
+              "enum": [
+                0.5,
+                1,
+                2,
+                4
+              ]
+            },
+            "keysCenter": {
+              "type": "number",
+              "minimum": 60,
+              "maximum": 78
+            }
+          },
+          "required": [
+            "tempo",
+            "chords",
+            "chordCycles",
+            "motif",
+            "arp",
+            "bass",
+            "variation",
+            "padLevel",
+            "keysLevel",
+            "bassLevel",
+            "arpLevel",
+            "keysRate",
+            "keysCenter"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "left_height",
+            "right_height",
+            "hand_gap",
+            "hand_nearness",
+            "hand_speed",
+            "left_speed",
+            "right_speed",
+            "head_motion",
+            "head_speed",
+            "stillness",
+            "left_x",
+            "right_x",
+            "head_roll",
+            "head_vx",
+            "head_vy",
+            "hand_balance",
+            "finger_spread",
+            "finger_pinch",
+            "finger_flicker",
+            "torso_speed",
+            "posture_novelty",
+            "mouth_open",
+            "left_eye_open",
+            "right_eye_open",
+            "brow_height",
+            "torso_lean",
+            "torso_pitch",
+            "torso_twist",
+            "shoulder_lift",
+            "shoulder_speed",
+            "shoulder_tilt"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "pad.cutoff",
+            "pad.pan",
+            "pad.resonance",
+            "pad.ripple_rate",
+            "pad.ripple_depth",
+            "pad.gain",
+            "keys.cutoff",
+            "keys.pan",
+            "keys.resonance",
+            "keys.ripple_rate",
+            "keys.ripple_depth",
+            "keys.gain",
+            "bass.cutoff",
+            "bass.pan",
+            "bass.resonance",
+            "bass.ripple_rate",
+            "bass.ripple_depth",
+            "bass.gain",
+            "arp.cutoff",
+            "arp.pan",
+            "arp.resonance",
+            "arp.ripple_rate",
+            "arp.ripple_depth",
+            "arp.gain",
+            "pad.echo_send",
+            "keys.echo_send",
+            "bass.echo_send",
+            "arp.echo_send",
+            "fx.echo_feedback",
+            "fx.echo_tone",
+            "arp.speed",
+            "keys.degree",
+            "pad.glide",
+            "pad.detune",
+            "pad.center",
+            "pad.spread",
+            "coupling.depth",
+            "keys.index",
+            "keys.bend",
+            "keys.drive",
+            "arp.index",
+            "arp.bend",
+            "arp.drive"
+          ]
+        },
+        "low": {
+          "type": "number",
+          "minimum": -2.0,
+          "maximum": 7000.0
+        },
+        "high": {
+          "type": "number",
+          "minimum": -2.0,
+          "maximum": 7000.0
+        },
+        "curve": {
+          "type": "string",
+          "enum": [
+            "linear",
+            "square",
+            "sqrt"
+          ]
+        },
+        "slew": {
+          "type": "number",
+          "minimum": 0.008,
+          "maximum": 0.25
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "low",
+        "high",
+        "curve",
+        "slew"
+      ],
+      "additionalProperties": false
+    },
+    "eventBinding": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "condition": {
+              "type": "string",
+              "enum": [
+                "hands_together",
+                "head_motion",
+                "hand_motion",
+                "head_turn",
+                "finger_motion"
+              ]
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "onset",
+                "release"
+              ]
+            },
+            "lane": {
+              "type": "string",
+              "enum": [
+                "pad",
+                "keys",
+                "bass",
+                "arp"
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0.12,
+              "maximum": 1.2
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1.0
+            }
+          },
+          "required": [
+            "id",
+            "condition",
+            "phase",
+            "lane",
+            "pattern",
+            "duration",
+            "strength"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "condition": {
+              "type": "string",
+              "enum": [
+                "hands_together",
+                "head_motion",
+                "hand_motion",
+                "head_turn",
+                "finger_motion"
+              ]
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "onset",
+                "release"
+              ]
+            },
+            "lane": {
+              "type": "string",
+              "enum": [
+                "keys",
+                "arp"
+              ]
+            },
+            "pattern": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "duration": {
+              "type": "number",
+              "minimum": 0.12,
+              "maximum": 1.2
+            },
+            "strength": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1.0
+            },
+            "placement": {
+              "type": "object",
+              "properties": {
+                "center": {
+                  "type": "number",
+                  "minimum": 48,
+                  "maximum": 84
+                },
+                "low": {
+                  "type": "number",
+                  "minimum": 48,
+                  "maximum": 84
+                },
+                "high": {
+                  "type": "number",
+                  "minimum": 60,
+                  "maximum": 89
+                },
+                "stream": {
+                  "type": "string",
+                  "maxLength": 48
+                }
+              },
+              "required": [
+                "center",
+                "low",
+                "high",
+                "stream"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "condition",
+            "phase",
+            "lane",
+            "pattern",
+            "duration",
+            "strength",
+            "placement"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "controlDependencies": "Amplitude ripple rate has no modulation effect at depth0. Check the corresponding lane.ripple_depth as well as rate; a silent lane or zero echo send cannot demonstrate downstream effect. Nonzero depth is necessary, not proof of audibility. Nothing is auto-enabled.",
+    "timing": "Pattern edits at next cycle. Live bus controls and gesture attacks immediate. arp.speed quantizes to .5/1/2/4 at the next cycle. keys.degree selects a different current-chord tone at the next note. Keep session tempo after initialization."
+  },
+  "notationWhitespace": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000"
+}

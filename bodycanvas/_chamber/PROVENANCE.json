@@ -1,0 +1,74 @@
+{
+  "source_repository": "Chamber-Reboot",
+  "source_commit": "6e43a8fc4fcb5b2e9f86c093ae916c2558aa1000",
+  "frozen_at": "2026-11-08T12:58:09.242482+00:00",
+  "modifications": "none; explicit environment supplies existing model/engine roots",
+  "files": [
+    {
+      "source": "gpu/__init__.py",
+      "local": "bodycanvas/_chamber/gpu/__init__.py",
+      "sha256": "710e29c366fd1c9c2e79e0807cede52cf2cef5b7cfada8581f46a2b435ce2d7b"
+    },
+    {
+      "source": "gpu/sampler.py",
+      "local": "bodycanvas/_chamber/gpu/sampler.py",
+      "sha256": "b3276ec374f4e5c8db8aff4d69d00fcbae318522cd66126b88ae445c29740853"
+    },
+    {
+      "source": "gpu/geometry.py",
+      "local": "bodycanvas/_chamber/gpu/geometry.py",
+      "sha256": "147979fcbf5be1d3894f17db4c0d6d9bef9ec1a8826891de0a6dc4427cf41625"
+    },
+    {
+      "source": "gpu/depth.py",
+      "local": "bodycanvas/_chamber/gpu/depth.py",
+      "sha256": "cacb000d6fde1bf535e9e84a0a300fe7711aac8f6a44d591a45f97e0eba900d9"
+    },
+    {
+      "source": "gpu/vendor/__init__.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/__init__.py",
+      "sha256": "52cf00de6dd8d6e1d44dc9f18d211a144267e053adf674f74952ec989f113895"
+    },
+    {
+      "source": "gpu/vendor/trt_pipeline.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/trt_pipeline.py",
+      "sha256": "d73e99e80c38a35be97a2a059fd5649ff8b3c7fb6a1ef5393254abc981be6915"
+    },
+    {
+      "source": "gpu/vendor/eager_ops.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/eager_ops.py",
+      "sha256": "cbe4e4295c524568d0aaad7690d43a9bcfc6470b507374f97b8cda8a4c8fbb9a"
+    },
+    {
+      "source": "gpu/vendor/trt_spec.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/trt_spec.py",
+      "sha256": "88772fd85670f402362b0151f6bcec54bd6433bb68646b7435c4011c29f1a09c"
+    },
+    {
+      "source": "gpu/vendor/trt_runtime.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/trt_runtime.py",
+      "sha256": "98a3204722893cb11d578d663c68996c11bc69dd6e09cc0ab2bbcc093c85fbd1"
+    },
+    {
+      "source": "gpu/vendor/hint_builder.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/hint_builder.py",
+      "sha256": "6dfb13626653e2c365a88cb4d59416fc388d6d8b735258aea36d62f433761714"
+    },
+    {
+      "source": "step2/visual/sampler.json",
+      "local": "bodycanvas/_chamber/step2/visual/sampler.json",
+      "sha256": "3d1917a4af8a0daf5488aaaeb849eee89a022b956fc3183f4178f617caae4bbe"
+    },
+    {
+      "source": "gpu/vendor/seed_travel.py",
+      "local": "bodycanvas/_chamber/gpu/vendor/seed_travel.py",
+      "sha256": "f8d04436fcba7378b07e4076a77f83a0adb49417025334d2c5b0c69e94c1283d"
+    },
+    {
+      "source": "gpu/transition.py",
+      "local": "bodycanvas/_chamber/gpu/transition.py",
+      "sha256": "ae3ca48c15262f3f128a84c13cb609dd4061473627623e8d05b5f25273f55afe"
+    }
+  ],
+  "dependency_completed_at": "2026-11-08T13:22:51.890538+00:00"
+}

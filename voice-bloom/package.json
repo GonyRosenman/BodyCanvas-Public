@@ -1,0 +1,7 @@
+{
+  "name": "singing-accompaniment",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --max-old-space-size=1024 --test --test-concurrency=2 tests/*.test.mjs", "render": "node tools/render.mjs", "start": "node tools/serve.mjs"},
+  "engines": {"node": ">=24"}
+}
